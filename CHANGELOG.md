@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.6.0] - 2026-12-02
+
+### Added
+- Added Zenless Zone Zero v3.4 patch support across all 13 languages.
+- Added 3 new S-Rank agents: Sunbringer (Genesis Flare / Armorer), Kafka (Electric / Anomaly), and Robin (Ether / Defense).
+- Added the `AttributeGenesisFlare` attribute with Fire DMG mapping and its official SVG icon.
+- Added 3 new S-Rank W-Engines: Dragonfire Mirage, Requiem Araneae, and Iridescent Starsong.
+- Added 2 new Drive Disc sets: Monument of the Star (`SetMonumentOfTheStar`) and Bloodwing Nocturne (`SetBloodwingNocturne`).
+- Added Potential Vision data for Koleda, Vivian, and Ju Fufu.
+- Added recommended Drive Disc sub-stats for Sunbringer, Kafka, and Robin.
+- Added 12 new agent skins, 10 namecards, 16 profile pictures, 6 medals, 20 titles, and 6 title variants.
+
+### Changed
+- Applied the Armorer CRIT DMG to CRIT Rate conversion to all Armorer agents, not just Claret.
+- Updated `internal/tools/extractor` to read v3.4 game data and sync all embedded metadata files automatically.
+
+### Fixed
+- Fixed swapped base stats (Impact, Anomaly Mastery, Anomaly Proficiency) for Severian and Phoenix.
+- Fixed skill tab grouping by using the game's skill category directly instead of guessing from skill key names.
+
 ## [1.5.0] - 2026-10-21
 
 ### Added
