@@ -587,6 +587,8 @@ func mapRawToAttribute(raw string) Attribute {
 		return AttributeElectric
 	case "Fire":
 		return AttributeFire
+	case "GenesisFlare":
+		return AttributeGenesisFlare
 	case "Ice":
 		return AttributeIce
 	case "Ether":

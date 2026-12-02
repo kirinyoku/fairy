@@ -17,6 +17,8 @@ const (
 	AttributeHonedEdge Attribute = "HonedEdge"
 	// AttributeFire represents the Fire damage attribute.
 	AttributeFire Attribute = "Fire"
+	// AttributeGenesisFlare represents the Genesis Flare attribute (Fire variant).
+	AttributeGenesisFlare Attribute = "GenesisFlare"
 	// AttributeIce represents the Ice damage attribute.
 	AttributeIce Attribute = "Ice"
 	// AttributeFrost represents the Frost attribute (Ice variant).
@@ -37,6 +39,7 @@ var allAttributes = [...]Attribute{
 	AttributePhysical,
 	AttributeHonedEdge,
 	AttributeFire,
+	AttributeGenesisFlare,
 	AttributeIce,
 	AttributeFrost,
 	AttributeElectric,
@@ -46,7 +49,7 @@ var allAttributes = [...]Attribute{
 	AttributeLumiflux,
 }
 
-// AllAttributes returns a newly allocated slice containing all 10 supported [Attribute] constants.
+// AllAttributes returns a newly allocated slice containing all 11 supported [Attribute] constants.
 // The returned slice is a defensive copy and can be safely mutated by the caller.
 func AllAttributes() []Attribute {
 	attrs := make([]Attribute, len(allAttributes))
@@ -152,13 +155,15 @@ func (r Rarity) IsValid() bool {
 
 // BaseAttribute returns the core elemental attribute that this attribute deals damage as.
 // For example, [AttributeAuricInk] deals Ether DMG, [AttributeHonedEdge] deals Physical DMG,
-// and [AttributeFrost] deals Ice DMG.
+// [AttributeGenesisFlare] deals Fire DMG, and [AttributeFrost] deals Ice DMG.
 func (a Attribute) BaseAttribute() Attribute {
 	switch a {
 	case AttributeAuricInk:
 		return AttributeEther
 	case AttributeHonedEdge:
 		return AttributePhysical
+	case AttributeGenesisFlare:
+		return AttributeFire
 	case AttributeFrost:
 		return AttributeIce
 	default:

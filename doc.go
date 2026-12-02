@@ -239,7 +239,7 @@
 // # Combat Attributes, Specialties & Drive Disc Sets
 //
 // Combat attributes, character classes, and equipment sets are defined by strongly-typed constants:
-//   - [Attribute]: [AttributePhysical], [AttributeFire], [AttributeIce], [AttributeElectric], [AttributeEther], and variants ([AttributeHonedEdge], [AttributeFrost], [AttributeAuricInk], [AttributeWind], [AttributeLumiflux]). Use [AllAttributes] to retrieve all.
+//   - [Attribute]: [AttributePhysical], [AttributeFire], [AttributeIce], [AttributeElectric], [AttributeEther], and variants ([AttributeHonedEdge], [AttributeGenesisFlare], [AttributeFrost], [AttributeAuricInk], [AttributeWind], [AttributeLumiflux]). Use [AllAttributes] to retrieve all.
 //   - [Specialty]: [SpecialtyAttack], [SpecialtyStun], [SpecialtyAnomaly], [SpecialtySupport], [SpecialtyDefense], [SpecialtyRupture], and [SpecialtyArmorer]. Use [AllSpecialties] to retrieve all.
 //   - [Rarity]: [RarityS], [RarityA], and [RarityB]. Use [AllRarities] to retrieve all.
 //   - [SetID]: Drive Disc set identifiers (e.g. [SetPolarMetal], [SetWoodpeckerElectro], [SetBranchBladeSong], etc.). Use [AllSetIDs] to retrieve all.

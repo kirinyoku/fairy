@@ -1,7 +1,9 @@
 package fairy
 
 import (
+	"encoding/xml"
 	"math"
+	"strings"
 	"testing"
 
 	"github.com/kirinyoku/fairy/internal/store"
@@ -263,6 +265,7 @@ func TestAgent_FormattedUIStats(t *testing.T) {
 		}{
 			{AttributePhysical, PropPhysicalDMGBonus},
 			{AttributeFire, PropFireDMGBonus},
+			{AttributeGenesisFlare, PropFireDMGBonus},
 			{AttributeIce, PropIceDMGBonus},
 			{AttributeElectric, PropElectricDMGBonus},
 			{AttributeEther, PropEtherDMGBonus},
@@ -439,8 +442,8 @@ func TestAgent_FormattedUIStats(t *testing.T) {
 
 func TestAllAttributes(t *testing.T) {
 	attrs := AllAttributes()
-	if len(attrs) != 10 {
-		t.Fatalf("AllAttributes() returned %d attributes, want 10", len(attrs))
+	if len(attrs) != 11 {
+		t.Fatalf("AllAttributes() returned %d attributes, want 11", len(attrs))
 	}
 
 	attrs[0] = Attribute("corrupted")
@@ -458,6 +461,7 @@ func TestAttribute_IsValid(t *testing.T) {
 		{AttributePhysical, true},
 		{AttributeHonedEdge, true},
 		{AttributeFire, true},
+		{AttributeGenesisFlare, true},
 		{AttributeIce, true},
 		{AttributeFrost, true},
 		{AttributeElectric, true},
@@ -475,6 +479,24 @@ func TestAttribute_IsValid(t *testing.T) {
 				t.Errorf("Attribute(%q).IsValid() = %v, want %v", tt.attr, got, tt.valid)
 			}
 		})
+	}
+
+	if got := AttributeGenesisFlare.BaseAttribute(); got != AttributeFire {
+		t.Errorf("AttributeGenesisFlare.BaseAttribute() = %v, want %v", got, AttributeFire)
+	}
+	if got := AttributeGenesisFlare.IconURL(); got == "" {
+		t.Errorf("AttributeGenesisFlare.IconURL() returned empty string")
+	}
+	svg := AttributeGenesisFlare.SVG()
+	if !strings.Contains(svg, "AddedDamageRatio_GenesisFlare") || !strings.Contains(svg, "xmlns:xlink=") {
+		t.Errorf("AttributeGenesisFlare.SVG() missing expected class or xmlns:xlink attribute: %q", svg)
+	}
+	if svg == AttributeFire.SVG() {
+		t.Errorf("AttributeGenesisFlare.SVG() should use its dedicated icon instead of AttributeFire.SVG()")
+	}
+	var doc any
+	if err := xml.Unmarshal([]byte(svg), &doc); err != nil {
+		t.Errorf("AttributeGenesisFlare.SVG() is not valid XML: %v", err)
 	}
 }
 
