@@ -177,8 +177,8 @@ func calculateAgentStats(agent *Agent, s store.MetadataStore) {
 	accumulateSetBonus(agent, s, addBonus)
 	accumulateCoreEnhancementBonus(agent, s, addBonus)
 
-	// Claret (ID 1611) Core Passive: For every 1% of initial CRIT DMG, initial CRIT Rate increases by 0.35%.
-	if agent.ID == 1611 {
+	// Armorer agents (Claret 1611, Sunbringer 1601) Core Passive: For every 1% of initial CRIT DMG, initial CRIT Rate increases by 0.35%.
+	if agent.Specialty == SpecialtyArmorer {
 		totalCritDMG := baseCritDMG + bonuses[int(PropBaseCritDMG)] + bonuses[int(PropCritDMG)]
 		bonuses[int(PropCritRate)] += totalCritDMG * 0.35
 	}
