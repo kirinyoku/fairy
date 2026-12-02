@@ -297,7 +297,10 @@ func (m *profileMapper) mapAgentSkills(raw *zzz.AvatarData) []Skill {
 
 	skills := make([]Skill, 0, len(skillsMeta))
 	for _, sm := range skillsMeta {
-		skType := detectSkillType(sm.NameKey)
+		skType := SkillType(sm.Type)
+		if !skType.IsValid() {
+			skType = detectSkillType(sm.NameKey)
+		}
 		lvl := 0
 		switch skType {
 		case SkillTypeBasic:
@@ -656,13 +659,13 @@ func detectSkillType(nameKey string) SkillType {
 	switch {
 	case strings.Contains(nameKey, "UniqueSkill") || strings.Contains(nameKey, "MathSkill"):
 		return SkillTypePassive
-	case strings.Contains(nameKey, "_Special_") || strings.Contains(nameKey, "_ExSpecial_"):
+	case strings.Contains(nameKey, "_Special_") || strings.Contains(nameKey, "_ExSpecial_") || strings.Contains(nameKey, "_CoAttack_") || strings.Contains(nameKey, "_EnhanceCoAttack_"):
 		return SkillTypeSpecial
 	case strings.Contains(nameKey, "_Evade_") || strings.Contains(nameKey, "_Dash_") || strings.Contains(nameKey, "_Rush_") || strings.Contains(nameKey, "_Counter_"):
 		return SkillTypeDodge
 	case strings.Contains(nameKey, "_QTE_") || strings.Contains(nameKey, "_ExQTE_") || strings.Contains(nameKey, "_FinishingSlash_"):
 		return SkillTypeChain
-	case strings.Contains(nameKey, "Aid"):
+	case strings.Contains(nameKey, "Aid") || strings.Contains(nameKey, "_CounterAssist_") || strings.Contains(nameKey, "_Appear_"):
 		return SkillTypeAssist
 	default:
 		return SkillTypeBasic

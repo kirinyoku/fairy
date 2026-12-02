@@ -100,6 +100,7 @@ type SkillParamMeta struct {
 
 // SkillMeta represents avatar skill metadata.
 type SkillMeta struct {
+	Type    string           `json:"Type,omitempty"`
 	NameKey string           `json:"NameKey"`
 	DescKey string           `json:"DescKey"`
 	Params  []SkillParamMeta `json:"Params,omitempty"`
