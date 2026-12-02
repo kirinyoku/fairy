@@ -495,6 +495,14 @@
         "Icon": "IconRole58_01",
         "IsDefault": false
     },
+    "3114912": {
+        "Id": 3114912,
+        "AvatarId": 1491,
+        "NameKey": "AvatarSkin_Summer_Name_002",
+        "DescKey": "AvatarSkin_Summer_Desc_002",
+        "Icon": "IconRole58_02",
+        "IsDefault": false
+    },
     "3115010": {
         "Id": 3115010,
         "AvatarId": 1501,
@@ -509,6 +517,14 @@
         "NameKey": "AvatarSkin_Aria_Name_001",
         "DescKey": "AvatarSkin_Aria_Desc_001",
         "Icon": "IconRole57_01",
+        "IsDefault": false
+    },
+    "3115012": {
+        "Id": 3115012,
+        "AvatarId": 1501,
+        "NameKey": "AvatarSkin_Aria_Name_002",
+        "DescKey": "AvatarSkin_Aria_Desc_002",
+        "Icon": "IconRole57_02",
         "IsDefault": false
     },
     "3115020": {
@@ -527,6 +543,14 @@
         "Icon": "IconRole57_01_Form2",
         "IsDefault": false
     },
+    "3115022": {
+        "Id": 3115022,
+        "AvatarId": 1502,
+        "NameKey": "AvatarSkin_Aria_Name_002",
+        "DescKey": "AvatarSkin_Aria_Desc_002",
+        "Icon": "IconRole57_Form2",
+        "IsDefault": false
+    },
     "3115110": {
         "Id": 3115110,
         "AvatarId": 1511,
@@ -541,6 +565,14 @@
         "NameKey": "AvatarSkin_NangongYu_Name_001",
         "DescKey": "AvatarSkin_NangongYu_Desc_001",
         "Icon": "IconRole59_01",
+        "IsDefault": false
+    },
+    "3115112": {
+        "Id": 3115112,
+        "AvatarId": 1511,
+        "NameKey": "AvatarSkin_NangongYu_Name_002",
+        "DescKey": "AvatarSkin_NangongYu_Desc_002",
+        "Icon": "IconRole59_02",
         "IsDefault": false
     },
     "3115210": {
@@ -645,6 +677,158 @@
         "NameKey": "AvatarSkin_Sigrid_Name_001",
         "DescKey": "AvatarSkin_Sigrid_Desc_001",
         "Icon": "IconRole66_01",
+        "IsDefault": false
+    },
+    "3116010": {
+        "Id": 3116010,
+        "AvatarId": 1601,
+        "NameKey": "AvatarSkin_Sunbringer_Name_000",
+        "DescKey": "AvatarSkin_Sunbringer_Desc_000",
+        "Icon": "IconRole1601",
+        "IsDefault": true
+    },
+    "3116011": {
+        "Id": 3116011,
+        "AvatarId": 1601,
+        "NameKey": "AvatarSkin_Sunbringer_Name_001",
+        "DescKey": "AvatarSkin_Sunbringer_Desc_001",
+        "Icon": "IconRole1601_01",
+        "IsDefault": false
+    },
+    "3116020": {
+        "Id": 3116020,
+        "AvatarId": 1602,
+        "NameKey": "AvatarSkin_Lindverne_Name_000",
+        "DescKey": "AvatarSkin_Lindverne_Desc_000",
+        "Icon": "IconRole1602",
+        "IsDefault": true
+    },
+    "3116021": {
+        "Id": 3116021,
+        "AvatarId": 1602,
+        "NameKey": "AvatarSkin_Lindverne_Name_001",
+        "DescKey": "AvatarSkin_Lindverne_Desc_001",
+        "Icon": "IconRole1602_01",
+        "IsDefault": false
+    },
+    "3116030": {
+        "Id": 3116030,
+        "AvatarId": 1603,
+        "NameKey": "AvatarSkin_CampusLead_Name_000",
+        "DescKey": "AvatarSkin_CampusLead_Desc_000",
+        "Icon": "IconRole1603",
+        "IsDefault": true
+    },
+    "3116031": {
+        "Id": 3116031,
+        "AvatarId": 1603,
+        "NameKey": "AvatarSkin_CampusLead_Name_001",
+        "DescKey": "AvatarSkin_CampusLead_Desc_001",
+        "Icon": "IconRole1603_01",
+        "IsDefault": false
+    },
+    "3116050": {
+        "Id": 3116050,
+        "AvatarId": 1605,
+        "NameKey": "AvatarSkin_Sunbringer_Name_000",
+        "DescKey": "AvatarSkin_Sunbringer_Desc_000",
+        "Icon": "IconRole1601",
+        "IsDefault": true
+    },
+    "3116060": {
+        "Id": 3116060,
+        "AvatarId": 1606,
+        "NameKey": "AvatarSkin_Sunbringer_Name_000",
+        "DescKey": "AvatarSkin_Sunbringer_Desc_000",
+        "Icon": "IconRole1601",
+        "IsDefault": true
+    },
+    "3116061": {
+        "Id": 3116061,
+        "AvatarId": 1606,
+        "NameKey": "AvatarSkin_Sunbringer_Name_001",
+        "DescKey": "AvatarSkin_Sunbringer_Desc_001",
+        "Icon": "IconRole1601_01",
+        "IsDefault": false
+    },
+    "3116110": {
+        "Id": 3116110,
+        "AvatarId": 1611,
+        "NameKey": "AvatarSkin_Claret_Name_000",
+        "DescKey": "AvatarSkin_Claret_Desc_000",
+        "Icon": "IconRole1611",
+        "IsDefault": true
+    },
+    "3116210": {
+        "Id": 3116210,
+        "AvatarId": 1621,
+        "NameKey": "AvatarSkin_Pryce_Name_000",
+        "DescKey": "AvatarSkin_Pryce_Desc_000",
+        "Icon": "IconRole68",
+        "IsDefault": true
+    },
+    "3116310": {
+        "Id": 3116310,
+        "AvatarId": 1631,
+        "NameKey": "AvatarSkin_Severian_Name_000",
+        "DescKey": "AvatarSkin_Severian_Desc_000",
+        "Icon": "IconRole1631",
+        "IsDefault": true
+    },
+    "3116311": {
+        "Id": 3116311,
+        "AvatarId": 1631,
+        "NameKey": "AvatarSkin_Severian_Name_001",
+        "DescKey": "AvatarSkin_Severian_Desc_001",
+        "Icon": "IconRole1631_01",
+        "IsDefault": false
+    },
+    "3116410": {
+        "Id": 3116410,
+        "AvatarId": 1641,
+        "NameKey": "AvatarSkin_Pheony_Name_000",
+        "DescKey": "AvatarSkin_Pheony_Desc_000",
+        "Icon": "IconRole1641",
+        "IsDefault": true
+    },
+    "3116411": {
+        "Id": 3116411,
+        "AvatarId": 1641,
+        "NameKey": "AvatarSkin_Pheony_Name_001",
+        "DescKey": "AvatarSkin_Pheony_Desc_001",
+        "Icon": "IconRole1641_01",
+        "IsDefault": false
+    },
+    "3116412": {
+        "Id": 3116412,
+        "AvatarId": 1641,
+        "NameKey": "AvatarSkin_Pheony_Name_002",
+        "DescKey": "AvatarSkin_Pheony_Desc_002",
+        "Icon": "IconRole1641_02",
+        "IsDefault": false
+    },
+    "3116510": {
+        "Id": 3116510,
+        "AvatarId": 1651,
+        "NameKey": "AvatarSkin_Kafka_Name_000",
+        "DescKey": "AvatarSkin_Kafka_Desc_000",
+        "Icon": "IconRole1651",
+        "IsDefault": true
+    },
+    "3116610": {
+        "Id": 3116610,
+        "AvatarId": 1661,
+        "NameKey": "AvatarSkin_Robin_Name_000",
+        "DescKey": "AvatarSkin_Robin_Desc_000",
+        "Icon": "IconRole1661",
+        "IsDefault": true
+    },
+    "3116611": {
+        "Id": 3116611,
+        "AvatarId": 1661,
+        "NameKey": "AvatarSkin_Robin_Name_001",
+        "DescKey": "AvatarSkin_Robin_Desc_001",
+        "Icon": "IconRole1661_01",
         "IsDefault": false
     },
     "4120110": {
@@ -773,94 +957,6 @@
         "NameKey": "AvatarSkin_Wise_Name_002",
         "DescKey": "AvatarSkin_Belle_Desc_002",
         "Icon": "IconRole34_02",
-        "IsDefault": false
-    },
-    "3116110": {
-        "Id": 3116110,
-        "AvatarId": 1611,
-        "NameKey": "AvatarSkin_Claret_Name_000",
-        "DescKey": "AvatarSkin_Claret_Desc_000",
-        "Icon": "IconRole1611",
-        "IsDefault": true
-    },
-    "3116210": {
-        "Id": 3116210,
-        "AvatarId": 1621,
-        "NameKey": "AvatarSkin_Pryce_Name_000",
-        "DescKey": "AvatarSkin_Pryce_Desc_000",
-        "Icon": "IconRole68",
-        "IsDefault": true
-    },
-    "3116310": {
-        "Id": 3116310,
-        "AvatarId": 1631,
-        "NameKey": "AvatarSkin_Severian_Name_000",
-        "DescKey": "AvatarSkin_Severian_Desc_000",
-        "Icon": "IconRole1631",
-        "IsDefault": true
-    },
-    "3116311": {
-        "Id": 3116311,
-        "AvatarId": 1631,
-        "NameKey": "AvatarSkin_Severian_Name_001",
-        "DescKey": "AvatarSkin_Severian_Desc_001",
-        "Icon": "IconRole1631_01",
-        "IsDefault": false
-    },
-    "3116410": {
-        "Id": 3116410,
-        "AvatarId": 1641,
-        "NameKey": "AvatarSkin_Pheony_Name_000",
-        "DescKey": "AvatarSkin_Pheony_Desc_000",
-        "Icon": "IconRole1641",
-        "IsDefault": true
-    },
-    "3116411": {
-        "Id": 3116411,
-        "AvatarId": 1641,
-        "NameKey": "AvatarSkin_Pheony_Name_001",
-        "DescKey": "AvatarSkin_Pheony_Desc_001",
-        "Icon": "IconRole1641_01",
-        "IsDefault": false
-    },
-    "3116412": {
-        "Id": 3116412,
-        "AvatarId": 1641,
-        "NameKey": "AvatarSkin_Pheony_Name_002",
-        "DescKey": "AvatarSkin_Pheony_Desc_002",
-        "Icon": "IconRole1641_02",
-        "IsDefault": false
-    },
-    "3114912": {
-        "Id": 3114912,
-        "AvatarId": 1491,
-        "NameKey": "AvatarSkin_Summer_Name_002",
-        "DescKey": "AvatarSkin_Summer_Desc_002",
-        "Icon": "IconRole58_02",
-        "IsDefault": false
-    },
-    "3115012": {
-        "Id": 3115012,
-        "AvatarId": 1501,
-        "NameKey": "AvatarSkin_Aria_Name_002",
-        "DescKey": "AvatarSkin_Aria_Desc_002",
-        "Icon": "IconRole57_02",
-        "IsDefault": false
-    },
-    "3115022": {
-        "Id": 3115022,
-        "AvatarId": 1502,
-        "NameKey": "AvatarSkin_Aria_Name_002",
-        "DescKey": "AvatarSkin_Aria_Desc_002",
-        "Icon": "IconRole57_Form2",
-        "IsDefault": false
-    },
-    "3115112": {
-        "Id": 3115112,
-        "AvatarId": 1511,
-        "NameKey": "AvatarSkin_NangongYu_Name_002",
-        "DescKey": "AvatarSkin_NangongYu_Desc_002",
-        "Icon": "IconRole59_02",
         "IsDefault": false
     }
 }

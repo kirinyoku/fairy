@@ -87,6 +87,50 @@
       "DescKey": "AwakenAbilityDes_1041_06"
     }
   ],
+  "1101": [
+    {
+      "ID": 110100,
+      "Level": 1,
+      "LevelNameKey": "AvatarSpecialAwaken_LevelShowName_1101_01",
+      "TitleKey": "",
+      "DescKey": ""
+    },
+    {
+      "ID": 110101,
+      "Level": 2,
+      "LevelNameKey": "AvatarSpecialAwaken_LevelShowName_1101_02",
+      "TitleKey": "AwakenAbilityName_1101",
+      "DescKey": "AwakenAbilityDes_1101_02"
+    },
+    {
+      "ID": 110102,
+      "Level": 3,
+      "LevelNameKey": "AvatarSpecialAwaken_LevelShowName_1101_03",
+      "TitleKey": "AwakenAbilityName_1101",
+      "DescKey": "AwakenAbilityDes_1101_03"
+    },
+    {
+      "ID": 110103,
+      "Level": 4,
+      "LevelNameKey": "AvatarSpecialAwaken_LevelShowName_1101_04",
+      "TitleKey": "AwakenAbilityName_1101",
+      "DescKey": "AwakenAbilityDes_1101_04"
+    },
+    {
+      "ID": 110104,
+      "Level": 5,
+      "LevelNameKey": "AvatarSpecialAwaken_LevelShowName_1101_05",
+      "TitleKey": "AwakenAbilityName_1101",
+      "DescKey": "AwakenAbilityDes_1101_05"
+    },
+    {
+      "ID": 110105,
+      "Level": 6,
+      "LevelNameKey": "AvatarSpecialAwaken_LevelShowName_1101_06",
+      "TitleKey": "AwakenAbilityName_1101",
+      "DescKey": "AwakenAbilityDes_1101_06"
+    }
+  ],
   "1141": [
     {
       "ID": 114100,
@@ -395,6 +439,50 @@
       "DescKey": "AwakenAbilityDes_1261_06"
     }
   ],
+  "1331": [
+    {
+      "ID": 133100,
+      "Level": 1,
+      "LevelNameKey": "AvatarSpecialAwaken_LevelShowName_1331_01",
+      "TitleKey": "",
+      "DescKey": ""
+    },
+    {
+      "ID": 133101,
+      "Level": 2,
+      "LevelNameKey": "AvatarSpecialAwaken_LevelShowName_1331_02",
+      "TitleKey": "AwakenAbilityName_1331",
+      "DescKey": "AwakenAbilityDes_1331_02"
+    },
+    {
+      "ID": 133102,
+      "Level": 3,
+      "LevelNameKey": "AvatarSpecialAwaken_LevelShowName_1331_03",
+      "TitleKey": "AwakenAbilityName_1331",
+      "DescKey": "AwakenAbilityDes_1331_03"
+    },
+    {
+      "ID": 133103,
+      "Level": 4,
+      "LevelNameKey": "AvatarSpecialAwaken_LevelShowName_1331_04",
+      "TitleKey": "AwakenAbilityName_1331",
+      "DescKey": "AwakenAbilityDes_1331_04"
+    },
+    {
+      "ID": 133104,
+      "Level": 5,
+      "LevelNameKey": "AvatarSpecialAwaken_LevelShowName_1331_05",
+      "TitleKey": "AwakenAbilityName_1331",
+      "DescKey": "AwakenAbilityDes_1331_05"
+    },
+    {
+      "ID": 133105,
+      "Level": 6,
+      "LevelNameKey": "AvatarSpecialAwaken_LevelShowName_1331_06",
+      "TitleKey": "AwakenAbilityName_1331",
+      "DescKey": "AwakenAbilityDes_1331_06"
+    }
+  ],
   "1381": [
     {
       "ID": 138100,
@@ -437,6 +525,50 @@
       "LevelNameKey": "AvatarSpecialAwaken_LevelShowName_1381_06",
       "TitleKey": "AwakenAbilityName_1381",
       "DescKey": "AwakenAbilityDes_1381_06"
+    }
+  ],
+  "1391": [
+    {
+      "ID": 139100,
+      "Level": 1,
+      "LevelNameKey": "AvatarSpecialAwaken_LevelShowName_1391_01",
+      "TitleKey": "",
+      "DescKey": ""
+    },
+    {
+      "ID": 139101,
+      "Level": 2,
+      "LevelNameKey": "AvatarSpecialAwaken_LevelShowName_1391_02",
+      "TitleKey": "AwakenAbilityName_1391",
+      "DescKey": "AwakenAbilityDes_1391_02"
+    },
+    {
+      "ID": 139102,
+      "Level": 3,
+      "LevelNameKey": "AvatarSpecialAwaken_LevelShowName_1391_03",
+      "TitleKey": "AwakenAbilityName_1391",
+      "DescKey": "AwakenAbilityDes_1391_03"
+    },
+    {
+      "ID": 139103,
+      "Level": 4,
+      "LevelNameKey": "AvatarSpecialAwaken_LevelShowName_1391_04",
+      "TitleKey": "AwakenAbilityName_1391",
+      "DescKey": "AwakenAbilityDes_1391_04"
+    },
+    {
+      "ID": 139104,
+      "Level": 5,
+      "LevelNameKey": "AvatarSpecialAwaken_LevelShowName_1391_05",
+      "TitleKey": "AwakenAbilityName_1391",
+      "DescKey": "AwakenAbilityDes_1391_05"
+    },
+    {
+      "ID": 139105,
+      "Level": 6,
+      "LevelNameKey": "AvatarSpecialAwaken_LevelShowName_1391_06",
+      "TitleKey": "AwakenAbilityName_1391",
+      "DescKey": "AwakenAbilityDes_1391_06"
     }
   ]
 }

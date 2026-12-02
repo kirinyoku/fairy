@@ -192,6 +192,15 @@ var agentRecommendedSubStats = map[int][]PropertyID{
 
 	// 1641: Phoenix (Anomaly) - ATK%, Anomaly Proficiency
 	1641: {PropATKPercent, PropAnomalyProficiency},
+
+	// 1601: Sunbringer (Armorer) - DEF%, CRIT Rate, CRIT DMG
+	1601: {PropDEFPercent, PropCritRate, PropCritDMG},
+
+	// 1651: Kafka (Anomaly) - ATK%, Anomaly Proficiency
+	1651: {PropATKPercent, PropAnomalyProficiency},
+
+	// 1661: Robin (Defense) - HP%, Flat HP
+	1661: {PropHPPercent, PropHPFlat},
 }
 
 // AgentRecommendedSubStats returns the recommended Drive Disc sub-stat property IDs for the given agent ID,

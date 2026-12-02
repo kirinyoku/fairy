@@ -1855,6 +1855,38 @@
             "DescKey": "Sigrid_Talent_06_Desc_01"
         }
     ],
+    "1601": [
+        {
+            "Rank": 1,
+            "TitleKey": "Sunbringer_Talent_01_Title",
+            "DescKey": "Sunbringer_Talent_01_Desc_01"
+        },
+        {
+            "Rank": 2,
+            "TitleKey": "Sunbringer_Talent_02_Title",
+            "DescKey": "Sunbringer_Talent_02_Desc_01"
+        },
+        {
+            "Rank": 3,
+            "TitleKey": "Sunbringer_Talent_03_Title",
+            "DescKey": "Common_Talent_Desc"
+        },
+        {
+            "Rank": 4,
+            "TitleKey": "Sunbringer_Talent_04_Title",
+            "DescKey": "Sunbringer_Talent_04_Desc_01"
+        },
+        {
+            "Rank": 5,
+            "TitleKey": "Sunbringer_Talent_05_Title",
+            "DescKey": "Common_Talent_Desc"
+        },
+        {
+            "Rank": 6,
+            "TitleKey": "Sunbringer_Talent_06_Title",
+            "DescKey": "Sunbringer_Talent_06_Desc_01"
+        }
+    ],
     "1611": [
         {
             "Rank": 1,
@@ -1981,6 +2013,70 @@
             "Rank": 6,
             "TitleKey": "Pheony_Talent_06_Title",
             "DescKey": "Pheony_Talent_06_Desc_01"
+        }
+    ],
+    "1651": [
+        {
+            "Rank": 1,
+            "TitleKey": "Kafka_Talent_01_Title",
+            "DescKey": "Kafka_Talent_01_Desc_01"
+        },
+        {
+            "Rank": 2,
+            "TitleKey": "Kafka_Talent_02_Title",
+            "DescKey": "Kafka_Talent_02_Desc_01"
+        },
+        {
+            "Rank": 3,
+            "TitleKey": "Kafka_Talent_03_Title",
+            "DescKey": "Common_Talent_Desc"
+        },
+        {
+            "Rank": 4,
+            "TitleKey": "Kafka_Talent_04_Title",
+            "DescKey": "Kafka_Talent_04_Desc_01"
+        },
+        {
+            "Rank": 5,
+            "TitleKey": "Kafka_Talent_05_Title",
+            "DescKey": "Common_Talent_Desc"
+        },
+        {
+            "Rank": 6,
+            "TitleKey": "Kafka_Talent_06_Title",
+            "DescKey": "Kafka_Talent_06_Desc_01"
+        }
+    ],
+    "1661": [
+        {
+            "Rank": 1,
+            "TitleKey": "Robin_Talent_01_Title",
+            "DescKey": "Robin_Talent_01_Desc_01"
+        },
+        {
+            "Rank": 2,
+            "TitleKey": "Robin_Talent_02_Title",
+            "DescKey": "Robin_Talent_02_Desc_01"
+        },
+        {
+            "Rank": 3,
+            "TitleKey": "Robin_Talent_03_Title",
+            "DescKey": "Common_Talent_Desc"
+        },
+        {
+            "Rank": 4,
+            "TitleKey": "Robin_Talent_04_Title",
+            "DescKey": "Robin_Talent_04_Desc_01"
+        },
+        {
+            "Rank": 5,
+            "TitleKey": "Robin_Talent_05_Title",
+            "DescKey": "Common_Talent_Desc"
+        },
+        {
+            "Rank": 6,
+            "TitleKey": "Robin_Talent_06_Title",
+            "DescKey": "Robin_Talent_06_Desc_01"
         }
     ]
 }

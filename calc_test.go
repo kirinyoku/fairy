@@ -466,8 +466,144 @@ func TestCalculateAgentStats_Phoenix_FireAnomaly(t *testing.T) {
 		t.Errorf("expected Base HP 7673, got %v", agent.BaseStats.HP)
 	}
 
-	// Base Anomaly Mastery: 86 + 36 (Core F) = 122
-	if agent.BaseStats.AnomalyMastery != 122 {
-		t.Errorf("expected Base Anomaly Mastery 122, got %v", agent.BaseStats.AnomalyMastery)
+	// Base Anomaly Mastery: 116 + 36 (Core F) = 152
+	if agent.BaseStats.AnomalyMastery != 152 {
+		t.Errorf("calculateAgentStats(1641) BaseStats.AnomalyMastery = %v, want 152", agent.BaseStats.AnomalyMastery)
+	}
+
+	if agent.BaseStats.Impact != 86 {
+		t.Errorf("calculateAgentStats(1641) BaseStats.Impact = %v, want 86", agent.BaseStats.Impact)
+	}
+
+	if agent.BaseStats.AnomalyProficiency != 118 {
+		t.Errorf("calculateAgentStats(1641) BaseStats.AnomalyProficiency = %v, want 118", agent.BaseStats.AnomalyProficiency)
+	}
+}
+
+func TestCalculateAgentStats_Sunbringer_GenesisFlareArmorer(t *testing.T) {
+	st, err := store.Default()
+	if err != nil {
+		t.Fatalf("failed to load default store: %v", err)
+	}
+
+	agent := &Agent{
+		ID:                   1601,
+		Level:                60,
+		Promotion:            6,
+		CoreSkillEnhancement: 6,
+		Specialty:            SpecialtyArmorer,
+		Attribute:            AttributeGenesisFlare,
+		WEngine: &WEngine{
+			ID:           14160,
+			Level:        60,
+			Phase:        5,
+			Modification: 1,
+		},
+		DriveDiscs: DriveDiscs{
+			SetBonuses: []DriveDiscSetBonus{
+				{
+					Set:   Set{ID: SetMonumentOfTheStar},
+					Count: 2,
+				},
+			},
+		},
+	}
+
+	calculateAgentStats(agent, st)
+
+	if agent.BaseStats.HP != 5736 {
+		t.Errorf("calculateAgentStats(1601) BaseStats.HP = %v, want 5736", agent.BaseStats.HP)
+	}
+	if agent.BaseStats.DEF != 887 {
+		t.Errorf("calculateAgentStats(1601) BaseStats.DEF = %v, want 887", agent.BaseStats.DEF)
+	}
+	if agent.Stats.DEF != 1454 {
+		t.Errorf("calculateAgentStats(1601) Stats.DEF = %v, want 1454", agent.Stats.DEF)
+	}
+	if math.Abs(agent.BaseStats.CritRate-0.338) > 1e-4 {
+		t.Errorf("calculateAgentStats(1601) BaseStats.CritRate = %v, want 0.338", agent.BaseStats.CritRate)
+	}
+	if math.Abs(agent.Stats.CritRate-0.513) > 1e-4 {
+		t.Errorf("calculateAgentStats(1601) Stats.CritRate = %v, want 0.513", agent.Stats.CritRate)
+	}
+	if math.Abs(agent.BaseStats.SharpCritDMG-1.50) > 1e-4 {
+		t.Errorf("calculateAgentStats(1601) BaseStats.SharpCritDMG = %v, want 1.50", agent.BaseStats.SharpCritDMG)
+	}
+	if agent.Stats.EnergyRegen != 0 {
+		t.Errorf("calculateAgentStats(1601) Stats.EnergyRegen = %v, want 0", agent.Stats.EnergyRegen)
+	}
+}
+
+func TestCalculateAgentStats_Kafka_ElectricAnomaly(t *testing.T) {
+	st, err := store.Default()
+	if err != nil {
+		t.Fatalf("failed to load default store: %v", err)
+	}
+
+	agent := &Agent{
+		ID:                   1651,
+		Level:                60,
+		Promotion:            6,
+		CoreSkillEnhancement: 6,
+		Specialty:            SpecialtyAnomaly,
+		Attribute:            AttributeElectric,
+		WEngine: &WEngine{
+			ID:           14165,
+			Level:        60,
+			Phase:        5,
+			Modification: 1,
+		},
+	}
+
+	calculateAgentStats(agent, st)
+
+	if agent.BaseStats.HP != 7788 {
+		t.Errorf("calculateAgentStats(1651) BaseStats.HP = %v, want 7788", agent.BaseStats.HP)
+	}
+	if agent.BaseStats.ATK != 1585 {
+		t.Errorf("calculateAgentStats(1651) BaseStats.ATK = %v, want 1585", agent.BaseStats.ATK)
+	}
+	if agent.BaseStats.AnomalyMastery != 112 {
+		t.Errorf("calculateAgentStats(1651) BaseStats.AnomalyMastery = %v, want 112", agent.BaseStats.AnomalyMastery)
+	}
+	if agent.BaseStats.AnomalyProficiency != 168 {
+		t.Errorf("calculateAgentStats(1651) BaseStats.AnomalyProficiency = %v, want 168", agent.BaseStats.AnomalyProficiency)
+	}
+	if math.Abs(agent.Stats.EnergyRegen-1.92) > 1e-4 {
+		t.Errorf("calculateAgentStats(1651) Stats.EnergyRegen = %v, want 1.92", agent.Stats.EnergyRegen)
+	}
+}
+
+func TestCalculateAgentStats_Robin_EtherDefense(t *testing.T) {
+	st, err := store.Default()
+	if err != nil {
+		t.Fatalf("failed to load default store: %v", err)
+	}
+
+	agent := &Agent{
+		ID:                   1661,
+		Level:                60,
+		Promotion:            6,
+		CoreSkillEnhancement: 6,
+		Specialty:            SpecialtyDefense,
+		Attribute:            AttributeEther,
+		WEngine: &WEngine{
+			ID:           14166,
+			Level:        60,
+			Phase:        5,
+			Modification: 1,
+		},
+	}
+
+	calculateAgentStats(agent, st)
+
+	if agent.BaseStats.HP != 8754 {
+		t.Errorf("calculateAgentStats(1661) BaseStats.HP = %v, want 8754", agent.BaseStats.HP)
+	}
+	if agent.Stats.HP != 12957 {
+		t.Errorf("calculateAgentStats(1661) Stats.HP = %v, want 12957", agent.Stats.HP)
+	}
+	if agent.BaseStats.ATK != 1463 {
+		t.Errorf("calculateAgentStats(1661) BaseStats.ATK = %v, want 1463", agent.BaseStats.ATK)
 	}
 }

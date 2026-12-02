@@ -2078,6 +2078,27 @@
       "PropertyValue": 1920
     }
   },
+  "14160": {
+    "ImagePath": "/ui/zzz/Weapon_S_1601.png",
+    "ItemName": "Item_Weapon_S_1601_Name",
+    "MainStat": {
+      "PropertyId": 13101,
+      "PropertyValue": 30
+    },
+    "PassiveDescKeys": [
+      "Weapon_TalentDes_81416011",
+      "Weapon_TalentDes_81416012",
+      "Weapon_TalentDes_81416013",
+      "Weapon_TalentDes_81416014",
+      "Weapon_TalentDes_81416015"
+    ],
+    "ProfessionType": "Armorer",
+    "Rarity": 4,
+    "SecondaryStat": {
+      "PropertyId": 13102,
+      "PropertyValue": 1920
+    }
+  },
   "14161": {
     "ImagePath": "/ui/zzz/Weapon_S_1611.png",
     "ItemName": "Item_Weapon_S_1611_Name",
@@ -2159,6 +2180,48 @@
     "Rarity": 4,
     "SecondaryStat": {
       "PropertyId": 31402,
+      "PropertyValue": 1200
+    }
+  },
+  "14165": {
+    "ImagePath": "/ui/zzz/Weapon_S_1651.png",
+    "ItemName": "Item_Weapon_S_1651_Name",
+    "MainStat": {
+      "PropertyId": 12101,
+      "PropertyValue": 48
+    },
+    "PassiveDescKeys": [
+      "Weapon_TalentDes_81416501",
+      "Weapon_TalentDes_81416502",
+      "Weapon_TalentDes_81416503",
+      "Weapon_TalentDes_81416504",
+      "Weapon_TalentDes_81416505"
+    ],
+    "ProfessionType": "Anomaly",
+    "Rarity": 4,
+    "SecondaryStat": {
+      "PropertyId": 30502,
+      "PropertyValue": 2400
+    }
+  },
+  "14166": {
+    "ImagePath": "/ui/zzz/Weapon_S_1661.png",
+    "ItemName": "Item_Weapon_S_1661_Name",
+    "MainStat": {
+      "PropertyId": 12101,
+      "PropertyValue": 48
+    },
+    "PassiveDescKeys": [
+      "Weapon_TalentDes_81416611",
+      "Weapon_TalentDes_81416612",
+      "Weapon_TalentDes_81416613",
+      "Weapon_TalentDes_81416614",
+      "Weapon_TalentDes_81416615"
+    ],
+    "ProfessionType": "Defense",
+    "Rarity": 4,
+    "SecondaryStat": {
+      "PropertyId": 11102,
       "PropertyValue": 1200
     }
   }

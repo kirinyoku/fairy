@@ -5,6 +5,7 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 	"time"
 
@@ -749,5 +750,259 @@ func TestEnrichAgent_Patch33_SeverianAndPhoenix(t *testing.T) {
 	}
 	if pheAgentRU.WEngine == nil || pheAgentRU.WEngine.Name != "Перо перерождения" {
 		t.Errorf("expected weapon RU name 'Перо перерождения', got %v", pheAgentRU.WEngine)
+	}
+}
+
+func TestEnrichAgent_Patch34_SunbringerKafkaRobin(t *testing.T) {
+	cases := []struct {
+		name          string
+		raw           *zzz.AvatarData
+		wantNameEN    string
+		wantNameRU    string
+		wantAttr      Attribute
+		wantAttrEN    string
+		wantAttrRU    string
+		wantSpec      Specialty
+		wantWeaponEN  string
+		wantWeaponRU  string
+		wantSkinEN    string
+		wantMinSkills int
+	}{
+		{
+			name: "Sunbringer",
+			raw: &zzz.AvatarData{
+				ID:                   1601,
+				Level:                60,
+				PromotionLevel:       6,
+				CoreSkillEnhancement: 6,
+				SkinID:               3116011,
+				Weapon:               &zzz.Weapon{ID: 14160, Level: 60, BreakLevel: 5, UpgradeLevel: 1},
+			},
+			wantNameEN:    "Sunbringer",
+			wantNameRU:    "Рассвет",
+			wantAttr:      AttributeGenesisFlare,
+			wantAttrEN:    "Genesis Flare",
+			wantAttrRU:    "Первоискра",
+			wantSpec:      SpecialtyArmorer,
+			wantWeaponEN:  "Dragonfire Mirage",
+			wantWeaponRU:  "Огнедышащий мираж",
+			wantSkinEN:    "Sunbringer: Moonlit Promenade",
+			wantMinSkills: 30,
+		},
+		{
+			name: "Kafka",
+			raw: &zzz.AvatarData{
+				ID:                   1651,
+				Level:                60,
+				PromotionLevel:       6,
+				CoreSkillEnhancement: 6,
+				Weapon:               &zzz.Weapon{ID: 14165, Level: 60, BreakLevel: 5, UpgradeLevel: 1},
+			},
+			wantNameEN:    "Kafka",
+			wantNameRU:    "Кафка",
+			wantAttr:      AttributeElectric,
+			wantAttrEN:    "Electric",
+			wantAttrRU:    "Электро",
+			wantSpec:      SpecialtyAnomaly,
+			wantWeaponEN:  "Requiem Araneae",
+			wantWeaponRU:  "Реквием прядильщика",
+			wantSkinEN:    "Kafka: Miststalker",
+			wantMinSkills: 16,
+		},
+		{
+			name: "Robin",
+			raw: &zzz.AvatarData{
+				ID:                   1661,
+				Level:                60,
+				PromotionLevel:       6,
+				CoreSkillEnhancement: 6,
+				Weapon:               &zzz.Weapon{ID: 14166, Level: 60, BreakLevel: 5, UpgradeLevel: 1},
+			},
+			wantNameEN:    "Robin",
+			wantNameRU:    "Зарянка",
+			wantAttr:      AttributeEther,
+			wantAttrEN:    "Ether",
+			wantAttrRU:    "Эфир",
+			wantSpec:      SpecialtyDefense,
+			wantWeaponEN:  "Iridescent Starsong",
+			wantWeaponRU:  "Звёздные переливы",
+			wantSkinEN:    "Robin: Featherlight Harmony",
+			wantMinSkills: 17,
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			en, err := EnrichAgentWithLang(tc.raw, LangEN)
+			if err != nil {
+				t.Fatalf("EnrichAgentWithLang(%s, EN) failed: %v", tc.name, err)
+			}
+			if en.Name != tc.wantNameEN {
+				t.Errorf("EnrichAgentWithLang(%s, EN).Name = %q, want %q", tc.name, en.Name, tc.wantNameEN)
+			}
+			if en.Attribute != tc.wantAttr {
+				t.Errorf("EnrichAgentWithLang(%s, EN).Attribute = %v, want %v", tc.name, en.Attribute, tc.wantAttr)
+			}
+			if en.AttributeName != tc.wantAttrEN {
+				t.Errorf("EnrichAgentWithLang(%s, EN).AttributeName = %q, want %q", tc.name, en.AttributeName, tc.wantAttrEN)
+			}
+			if en.Specialty != tc.wantSpec {
+				t.Errorf("EnrichAgentWithLang(%s, EN).Specialty = %v, want %v", tc.name, en.Specialty, tc.wantSpec)
+			}
+			if en.WEngine == nil || en.WEngine.Name != tc.wantWeaponEN {
+				t.Errorf("EnrichAgentWithLang(%s, EN).WEngine = %+v, want %q", tc.name, en.WEngine, tc.wantWeaponEN)
+			}
+			if en.Skin == nil || en.Skin.Name != tc.wantSkinEN {
+				t.Errorf("EnrichAgentWithLang(%s, EN).Skin = %+v, want %q", tc.name, en.Skin, tc.wantSkinEN)
+			}
+			if len(en.Mindscapes) != 6 {
+				t.Errorf("EnrichAgentWithLang(%s, EN).Mindscapes len = %d, want 6", tc.name, len(en.Mindscapes))
+			}
+			if len(en.Skills) < tc.wantMinSkills {
+				t.Errorf("EnrichAgentWithLang(%s, EN).Skills len = %d, want >= %d", tc.name, len(en.Skills), tc.wantMinSkills)
+			}
+			if len(en.SkillGroups) != 6 {
+				t.Errorf("EnrichAgentWithLang(%s, EN).SkillGroups len = %d, want 6", tc.name, len(en.SkillGroups))
+			}
+
+			ru, err := EnrichAgentWithLang(tc.raw, LangRU)
+			if err != nil {
+				t.Fatalf("EnrichAgentWithLang(%s, RU) failed: %v", tc.name, err)
+			}
+			if ru.Name != tc.wantNameRU {
+				t.Errorf("EnrichAgentWithLang(%s, RU).Name = %q, want %q", tc.name, ru.Name, tc.wantNameRU)
+			}
+			if ru.AttributeName != tc.wantAttrRU {
+				t.Errorf("EnrichAgentWithLang(%s, RU).AttributeName = %q, want %q", tc.name, ru.AttributeName, tc.wantAttrRU)
+			}
+			if ru.WEngine == nil || ru.WEngine.Name != tc.wantWeaponRU {
+				t.Errorf("EnrichAgentWithLang(%s, RU).WEngine = %+v, want %q", tc.name, ru.WEngine, tc.wantWeaponRU)
+			}
+		})
+	}
+
+	t.Run("Sunbringer UIStats", func(t *testing.T) {
+		sun, err := EnrichAgentWithLang(&zzz.AvatarData{ID: 1601, Level: 60, PromotionLevel: 6, CoreSkillEnhancement: 6}, LangEN)
+		if err != nil {
+			t.Fatalf("EnrichAgentWithLang(1601) failed: %v", err)
+		}
+		if sun.UIStats.AttributeDMGBonus.PropertyID != PropFireDMGBonus {
+			t.Errorf("Sunbringer UIStats.AttributeDMGBonus.PropertyID = %v, want %v", sun.UIStats.AttributeDMGBonus.PropertyID, PropFireDMGBonus)
+		}
+		hasSharpCrit := false
+		for _, stat := range sun.UIStats.List() {
+			if stat.PropertyID == PropBaseSharpCritDMG {
+				hasSharpCrit = true
+			}
+			if stat.PropertyID == PropBaseEpRecover || stat.PropertyID == PropBaseEnergyRegen {
+				t.Errorf("Sunbringer UIStats.List() unexpectedly included energy regen stat %v", stat.PropertyID)
+			}
+		}
+		if !hasSharpCrit {
+			t.Errorf("Sunbringer UIStats.List() missing SharpCritDMG")
+		}
+	})
+
+	t.Run("Robin skill group classification", func(t *testing.T) {
+		robin, err := EnrichAgentWithLang(&zzz.AvatarData{ID: 1661, Level: 60}, LangEN)
+		if err != nil {
+			t.Fatalf("EnrichAgentWithLang(1661) failed: %v", err)
+		}
+		wantGroup := map[string]SkillType{
+			"Special Attack: Songs in Harmony":    SkillTypeSpecial,
+			"EX Special Attack: Seismic Chorus":   SkillTypeSpecial,
+			"Entry Skill: Moment of Starglow":     SkillTypeAssist,
+			"Counter Assist: Neverending Harmony": SkillTypeAssist,
+		}
+		for _, sk := range robin.Skills {
+			if want, ok := wantGroup[sk.Name]; ok && sk.Type != want {
+				t.Errorf("Robin skill %q Type = %v, want %v", sk.Name, sk.Type, want)
+			}
+		}
+	})
+}
+
+func TestEnrich_Patch34_PotentialVisionsAndProfileAssets(t *testing.T) {
+	pvCases := []struct {
+		id         int
+		wantNameEN string
+	}{
+		{1101, "Koleda"},
+		{1331, "Vivian"},
+		{1391, "Ju Fufu"},
+	}
+
+	for _, tc := range pvCases {
+		for _, lang := range []Language{LangEN, LangRU} {
+			agent, err := EnrichAgentWithLang(&zzz.AvatarData{
+				ID:        tc.id,
+				Level:     60,
+				UpgradeID: tc.id*100 + 5,
+			}, lang)
+			if err != nil {
+				t.Fatalf("EnrichAgentWithLang(%d, %s) failed: %v", tc.id, lang, err)
+			}
+			if agent.PotentialVision == nil || !agent.PotentialVision.IsUnlocked || len(agent.PotentialVision.Nodes) != 6 {
+				t.Fatalf("agent %d (%s) PotentialVision = %+v, want 6 unlocked nodes", tc.id, lang, agent.PotentialVision)
+			}
+			last := agent.PotentialVision.Nodes[5]
+			if last.Title == "" || strings.HasPrefix(last.Title, "AwakenAbilityName_") {
+				t.Errorf("agent %d (%s) PV node title empty or unlocalized: %q", tc.id, lang, last.Title)
+			}
+			if last.Description == "" || last.LevelName == "" {
+				t.Errorf("agent %d (%s) PV node missing description or level name: %+v", tc.id, lang, last)
+			}
+		}
+	}
+
+	rawProfile := &zzz.Profile{
+		Region: "Europe",
+		PlayerInfo: zzz.PlayerInfo{
+			SocialDetail: &zzz.SocialDetail{
+				ProfileDetail: &zzz.ProfileDetail{
+					UID:           1504687050,
+					Nickname:      "Proxy",
+					Level:         60,
+					ProfileID:     3231601,
+					CallingCardID: 3311601,
+					TitleInfo: &zzz.TitleInfo{
+						Title:     3800265,
+						FullTitle: 380026502,
+						Args:      []any{1},
+					},
+				},
+				MedalList: []zzz.Medal{
+					{MedalIcon: 19001, Value: 100},
+				},
+			},
+		},
+	}
+
+	profEN, err := EnrichWithLang(rawProfile, LangEN)
+	if err != nil {
+		t.Fatalf("EnrichWithLang(EN) failed: %v", err)
+	}
+	if profEN.Avatar == nil || profEN.Avatar.URL == "" {
+		t.Errorf("profEN.Avatar = %+v, want populated URL", profEN.Avatar)
+	}
+	if profEN.Namecard == nil || profEN.Namecard.URL == "" {
+		t.Errorf("profEN.Namecard = %+v, want populated URL", profEN.Namecard)
+	}
+	if profEN.Title == nil || profEN.Title.Text != "Relic Appraisal: Top 1%" {
+		t.Errorf("profEN.Title = %+v, want 'Relic Appraisal: Top 1%%'", profEN.Title)
+	}
+	if len(profEN.Badges) != 1 || profEN.Badges[0].Title != "Dark Dungeon Survival: Deep Pocket" {
+		t.Errorf("profEN.Badges = %+v, want medal 19001 localized title", profEN.Badges)
+	}
+
+	profRU, err := EnrichWithLang(rawProfile, LangRU)
+	if err != nil {
+		t.Fatalf("EnrichWithLang(RU) failed: %v", err)
+	}
+	if profRU.Title == nil || profRU.Title.Text == "" || profRU.Title.Text == "TitleText_380026502" {
+		t.Errorf("profRU.Title = %+v, want localized Russian title", profRU.Title)
+	}
+	if len(profRU.Badges) != 1 || profRU.Badges[0].Title == "" || profRU.Badges[0].Title == "MedalName19001" {
+		t.Errorf("profRU.Badges = %+v, want localized Russian medal title", profRU.Badges)
 	}
 }

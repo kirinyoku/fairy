@@ -163,8 +163,8 @@ func TestDriveDiscs_SetHelpers(t *testing.T) {
 
 func TestAllSetIDs(t *testing.T) {
 	sets := AllSetIDs()
-	if len(sets) != 30 {
-		t.Errorf("AllSetIDs() returned %d sets, want 30", len(sets))
+	if len(sets) != 32 {
+		t.Errorf("AllSetIDs() returned %d sets, want 32", len(sets))
 	}
 
 	// Verify defensive copy (modifying returned slice does not mutate internal array)

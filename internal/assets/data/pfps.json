@@ -104,6 +104,15 @@
     "3201019": {
         "Icon": "/ui/zzz/IconInterKnot1019.png"
     },
+    "3201020": {
+        "Icon": "/ui/zzz/IconInterKnot1020.png"
+    },
+    "3201021": {
+        "Icon": "/ui/zzz/IconInterKnot1021.png"
+    },
+    "3201022": {
+        "Icon": "/ui/zzz/IconInterKnot1022.png"
+    },
     "3202001": {
         "Icon": "/ui/zzz/IconInterKnot2001.png"
     },
@@ -155,6 +164,24 @@
     "3202018": {
         "Icon": "/ui/zzz/IconInterKnot2013.png"
     },
+    "3202019": {
+        "Icon": "/ui/zzz/IconInterKnot2015.png"
+    },
+    "3202020": {
+        "Icon": "/ui/zzz/IconInterKnotHardCoreBoss002.png"
+    },
+    "3202021": {
+        "Icon": "/ui/zzz/IconInterKnotBranchingStoriesSeaon0.png"
+    },
+    "3202022": {
+        "Icon": "/ui/zzz/IconInterKnot2016.png"
+    },
+    "3202023": {
+        "Icon": "/ui/zzz/IconInterKnot2017.png"
+    },
+    "3202024": {
+        "Icon": "/ui/zzz/IconInterKnot2018.png"
+    },
     "3203001": {
         "Icon": "/ui/zzz/IconInterknotActivityCollaboration01.png"
     },
@@ -175,6 +202,12 @@
     },
     "3209001": {
         "Icon": "/ui/zzz/IconInterknotActivityCollaboration05.png"
+    },
+    "3209002": {
+        "Icon": "/ui/zzz/IconInterKnot7002.png"
+    },
+    "3209003": {
+        "Icon": "/ui/zzz/IconInterKnot9003.png"
     },
     "3211011": {
         "Icon": "/ui/zzz/IconInterKnotRole0001.png"
@@ -350,6 +383,15 @@
     "3231591": {
         "Icon": "/ui/zzz/IconInterKnotRole0066.png"
     },
+    "3231601": {
+        "Icon": "/ui/zzz/IconInterKnotRole1601.png"
+    },
+    "3231602": {
+        "Icon": "/ui/zzz/IconInterKnotRole1602.png"
+    },
+    "3231603": {
+        "Icon": "/ui/zzz/IconInterKnotRole1603.png"
+    },
     "3231611": {
         "Icon": "/ui/zzz/IconInterKnotRole0069.png"
     },
@@ -361,5 +403,11 @@
     },
     "3231641": {
         "Icon": "/ui/zzz/IconInterKnotRole1641.png"
+    },
+    "3231651": {
+        "Icon": "/ui/zzz/IconInterKnotRole1651.png"
+    },
+    "3231661": {
+        "Icon": "/ui/zzz/IconInterKnotRole1661.png"
     }
 }

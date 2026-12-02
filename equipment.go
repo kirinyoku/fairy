@@ -138,6 +138,10 @@ const (
 	SetFeatheredFate SetID = 34100
 	// SetThornedRose represents the Thorned Rose set.
 	SetThornedRose SetID = 34200
+	// SetMonumentOfTheStar represents the Monument of the Star set.
+	SetMonumentOfTheStar SetID = 34300
+	// SetBloodwingNocturne represents the Bloodwing Nocturne set.
+	SetBloodwingNocturne SetID = 34400
 )
 
 var allSetIDs = [...]SetID{
@@ -171,6 +175,8 @@ var allSetIDs = [...]SetID{
 	SetTheSkyAblaze,
 	SetFeatheredFate,
 	SetThornedRose,
+	SetMonumentOfTheStar,
+	SetBloodwingNocturne,
 }
 
 // AllSetIDs returns a newly allocated slice containing all known [SetID] constants.

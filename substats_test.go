@@ -154,8 +154,8 @@ func TestAllAgentRecommendedSubStats(t *testing.T) {
 	if len(all) == 0 {
 		t.Fatal("expected non-empty map from AllAgentRecommendedSubStats")
 	}
-	if len(all) != 62 {
-		t.Errorf("expected exactly 62 agents in AllAgentRecommendedSubStats, got %d", len(all))
+	if len(all) != 65 {
+		t.Errorf("expected exactly 65 agents in AllAgentRecommendedSubStats, got %d", len(all))
 	}
 	for id, stats := range all {
 		if len(stats) == 0 {
@@ -204,6 +204,21 @@ func TestNewAgents_RecommendedSubStats(t *testing.T) {
 			name:     "Phoenix",
 			agentID:  1641,
 			expected: []fairy.PropertyID{fairy.PropATKPercent, fairy.PropAnomalyProficiency},
+		},
+		{
+			name:     "Sunbringer",
+			agentID:  1601,
+			expected: []fairy.PropertyID{fairy.PropDEFPercent, fairy.PropCritRate, fairy.PropCritDMG},
+		},
+		{
+			name:     "Kafka",
+			agentID:  1651,
+			expected: []fairy.PropertyID{fairy.PropATKPercent, fairy.PropAnomalyProficiency},
+		},
+		{
+			name:     "Robin",
+			agentID:  1661,
+			expected: []fairy.PropertyID{fairy.PropHPPercent, fairy.PropHPFlat},
 		},
 	}
 
